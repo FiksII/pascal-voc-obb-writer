@@ -11,16 +11,31 @@
         <depth>{{ depth }}</depth>
     </size>
     <segmented>{{ segmented }}</segmented>
-{% for object in objects %}    <object>
+    {% for object in objects %}
+    <object>
         <name>{{ object.name }}</name>
         <pose>{{ object.pose }}</pose>
         <truncated>{{ object.truncated }}</truncated>
         <difficult>{{ object.difficult }}</difficult>
+        {% if object.type == "bndbox" %}
         <bndbox>
             <xmin>{{ object.xmin }}</xmin>
             <ymin>{{ object.ymin }}</ymin>
             <xmax>{{ object.xmax }}</xmax>
             <ymax>{{ object.ymax }}</ymax>
         </bndbox>
-    </object>{% endfor %}
+        {% elif object.type == "obb" %}
+        <oriented_box>
+            <x1>{{ object.x1 }}</x1>
+            <y1>{{ object.y1 }}</y1>
+            <x2>{{ object.x2 }}</x2>
+            <y2>{{ object.y2 }}</y2>
+            <x3>{{ object.x3 }}</x3>
+            <y3>{{ object.y3 }}</y3>
+            <x4>{{ object.x4 }}</x4>
+            <y4>{{ object.y4 }}</y4>
+        </oriented_box>
+        {% endif %}
+    </object>
+    {% endfor %}
 </annotation>
