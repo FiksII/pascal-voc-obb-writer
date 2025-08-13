@@ -24,7 +24,9 @@ class Writer:
             'objects': [],
         }
 
-    def addObject(self, name, xmin, ymin, xmax, ymax, pose='Unspecified', truncated=0, difficult=0):
+    def addObject(self, name, xmin, ymin, xmax, ymax, pose='Unspecified', truncated=0, difficult=0,
+                  rotation=0):
+
         self.template_parameters['objects'].append({
             'name': name,
             'xmin': xmin,
@@ -34,24 +36,7 @@ class Writer:
             'pose': pose,
             'truncated': truncated,
             'difficult': difficult,
-            'type': 'bbox',
-        })
-
-    def addOBBObject(self, name, x1, y1, x2, y2, x3, y3, x4, y4, pose='Unspecified', truncated=0, difficult=0):
-        self.template_parameters['objects'].append({
-            'name': name,
-            'x1': x1,
-            'y1': y1,
-            'x2': x2,
-            'y2': y2,
-            'x3': x3,
-            'y3': y3,
-            'x4': x4,
-            'y4': y4,
-            'pose': pose,
-            'truncated': truncated,
-            'difficult': difficult,
-            'type': 'obb',
+            'rotation': rotation
         })
 
     def save(self, annotation_path):
